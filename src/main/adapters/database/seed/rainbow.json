@@ -1,0 +1,54 @@
+{
+  "name": "Arc-en-ciel",
+  "steps": [
+    [
+      {
+        "type": "set-color",
+        "resetColor": false,
+        "data": { "r": 255, "g": 0, "b": 0 }
+      }
+    ],
+    [{ "type": "wait", "data": 400 }],
+    [
+      {
+        "type": "set-color",
+        "resetColor": false,
+        "data": { "r": 255, "g": 140, "b": 0 }
+      }
+    ],
+    [{ "type": "wait", "data": 400 }],
+    [
+      {
+        "type": "set-color",
+        "resetColor": false,
+        "data": { "r": 255, "g": 255, "b": 0 }
+      }
+    ],
+    [{ "type": "wait", "data": 400 }],
+    [
+      {
+        "type": "set-color",
+        "resetColor": false,
+        "data": { "r": 0, "g": 255, "b": 0 }
+      }
+    ],
+    [{ "type": "wait", "data": 400 }],
+    [
+      {
+        "type": "set-color",
+        "resetColor": false,
+        "data": { "r": 0, "g": 0, "b": 255 }
+      }
+    ],
+    [{ "type": "wait", "data": 400 }],
+    [
+      {
+        "type": "set-color",
+        "resetColor": false,
+        "data": { "r": 180, "g": 0, "b": 255 }
+      }
+    ],
+    [{ "type": "wait", "data": 400 }]
+  ],
+  "loop": true
+}

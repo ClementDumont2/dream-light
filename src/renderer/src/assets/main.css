@@ -1,0 +1,558 @@
+@import "./base.css";
+
+body {
+  user-select: none;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+code {
+  font-weight: 600;
+  padding: 3px 5px;
+  border-radius: 2px;
+  background-color: var(--c-surface-2);
+  font-family: var(--font-mono);
+  font-size: 85%;
+}
+
+/* ---------- Layout ---------- */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 24px;
+  background: var(--c-bg-deep);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.page {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+/* ---------- Surfaces ---------- */
+.card {
+  padding: 20px;
+  border-radius: var(--r-xl);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+}
+
+.card-inset {
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+}
+
+/* Dark well (beam field, preview stage, script canvas) */
+.stage {
+  position: relative;
+  border-radius: var(--r-md);
+  background: var(--c-bg-deep);
+  overflow: hidden;
+}
+
+/* ---------- Typography ---------- */
+.h1 {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.h2 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Section label, e.g. "Lyres 4" or "1 Choisir une position" (step number in .step) */
+.eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-text-2);
+}
+
+.eyebrow .step,
+.eyebrow .count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+
+.muted {
+  color: var(--c-text-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.small {
+  font-size: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    box-shadow 160ms var(--ease),
+    filter 160ms var(--ease),
+    transform 120ms var(--ease),
+    color 160ms var(--ease),
+    background-color 160ms var(--ease);
+}
+
+.btn:hover {
+  box-shadow: inset 0 0 0 100px rgba(238, 236, 232, 0.05);
+  color: var(--c-text);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  border-color: transparent;
+  background: var(--c-accent);
+  color: var(--c-accent-contrast);
+}
+
+.btn-primary:hover {
+  box-shadow: none;
+  filter: brightness(1.06);
+  color: var(--c-accent-contrast);
+}
+
+/* Light-on-dark main action (save in the animation editor) */
+.btn-light {
+  border-color: transparent;
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+
+.btn-light:hover {
+  box-shadow: none;
+  filter: brightness(0.94);
+  color: var(--c-bg);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--c-text-2);
+  font-weight: 400;
+}
+
+.btn-danger {
+  border-color: var(--c-danger-border);
+  background: transparent;
+  color: var(--c-danger-text);
+}
+
+.btn-danger:hover {
+  color: var(--c-danger-text);
+}
+
+/* Text-like action in a section header ("+ Ajouter") */
+.btn-link {
+  height: 28px;
+  padding: 0 8px;
+  gap: 4px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.btn-lg {
+  height: 44px;
+}
+
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  color: var(--c-text-2);
+}
+
+/* Small icon action inside a list row (edit, delete) */
+.row-action {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text-muted);
+  opacity: 0.7;
+  cursor: pointer;
+  transition:
+    opacity 160ms var(--ease),
+    color 160ms var(--ease),
+    background-color 160ms var(--ease);
+}
+
+:hover > .row-action,
+:focus-within > .row-action {
+  opacity: 1;
+}
+
+.row-action:hover,
+.row-action:focus-visible {
+  color: var(--c-text);
+  background: rgba(238, 236, 232, 0.06);
+}
+
+.row-action-danger:hover,
+.row-action-danger:focus-visible {
+  color: var(--c-danger-text);
+  background: var(--c-danger-bg);
+}
+
+.btn:disabled,
+.row-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+
+/* ---------- Forms ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--c-text-2);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--c-text-muted);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-strong);
+  color: var(--c-text);
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: var(--c-text-muted);
+}
+
+.input-lg {
+  height: 40px;
+}
+
+/* ---------- Status ---------- */
+/* Plain status line with a dot ("● Interface DMX"), no pill */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--c-text-2);
+}
+
+.badge-accent {
+  color: var(--c-accent);
+}
+
+.badge-success {
+  color: var(--c-success);
+}
+
+.badge-danger {
+  color: var(--c-danger-text);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--c-text-muted);
+}
+
+.dot-accent {
+  background: var(--c-accent);
+}
+
+.dot-success {
+  background: var(--c-success);
+}
+
+.dot-info {
+  background: var(--c-info);
+}
+
+.dot-danger {
+  background: var(--c-danger);
+}
+
+/* Selectable list row (positions, animations) */
+.row-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--c-text);
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 160ms var(--ease);
+}
+
+.row-select:hover {
+  box-shadow: inset 0 0 0 100px rgba(238, 236, 232, 0.05);
+}
+
+.row-select[aria-checked="true"],
+.row-select.is-active {
+  background: var(--c-surface-2);
+  border-color: rgba(238, 236, 232, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Radio dot of a .row-select */
+.radio {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-border-dim);
+}
+
+[aria-checked="true"] > .radio {
+  border: 4px solid var(--c-accent);
+}
+
+/* Keyboard key hint, e.g. the A button */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: var(--r-xs);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border-strong);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-success);
+}
+
+/* Toast */
+.toast-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 90;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  background: var(--c-text);
+  color: var(--c-bg);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Legacy template classes (App.vue / Versions.vue) ---------- */
+.logo {
+  margin-bottom: 20px;
+  -webkit-user-drag: none;
+  height: 128px;
+  width: 128px;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 1.2em rgba(245, 165, 36, 0.67));
+}
+
+.creator {
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--c-text-muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.text {
+  font-size: 28px;
+  color: var(--c-text);
+  font-weight: 700;
+  line-height: 32px;
+  text-align: center;
+  margin: 0 10px;
+  padding: 16px 0;
+}
+
+.tip {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-text-muted);
+  font-weight: 600;
+}
+
+.vue,
+.ts {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  padding-top: 32px;
+  margin: -6px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.action {
+  flex-shrink: 0;
+  padding: 6px;
+}
+
+.action a {
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  border: 1px solid transparent;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 20px;
+  padding: 0 20px;
+  line-height: 38px;
+  font-size: 14px;
+  border-color: var(--ev-button-alt-border);
+  color: var(--ev-button-alt-text);
+  background-color: var(--ev-button-alt-bg);
+}
+
+.action a:hover {
+  border-color: var(--ev-button-alt-hover-border);
+  color: var(--ev-button-alt-hover-text);
+  background-color: var(--ev-button-alt-hover-bg);
+}
+
+.versions {
+  position: absolute;
+  bottom: 30px;
+  margin: 0 auto;
+  padding: 15px 0;
+  font-family: var(--font-mono);
+  display: inline-flex;
+  overflow: hidden;
+  align-items: center;
+  border-radius: 22px;
+  background-color: var(--c-surface);
+  backdrop-filter: blur(24px);
+}
+
+.versions li {
+  display: block;
+  float: left;
+  border-right: 1px solid var(--c-border-strong);
+  padding: 0 20px;
+  font-size: 14px;
+  line-height: 14px;
+  opacity: 0.8;
+  &:last-child {
+    border: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .text {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  .versions {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .tip,
+  .actions {
+    display: none;
+  }
+}

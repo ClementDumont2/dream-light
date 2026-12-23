@@ -1,0 +1,34 @@
+appId: com.dreamlight.app
+productName: DreamLight
+directories:
+  buildResources: build
+# Allowlist: a developer's database.sqlite or .env must never end up in an installer.
+files:
+  - out/**
+  - resources/**
+asarUnpack:
+  - resources/**
+win:
+  executableName: DreamLight
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  # Ad hoc: without any signature, Apple Silicon refuses to launch the app. Hardened runtime needs a real certificate.
+  identity: "-"
+  hardenedRuntime: false
+dmg:
+  artifactName: ${name}-${version}-${arch}.${ext}
+linux:
+  target:
+    - AppImage
+    - deb
+  executableName: DreamLight
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+npmRebuild: false
+# The CD workflow creates the release, once the three OS are built.
+publish: null

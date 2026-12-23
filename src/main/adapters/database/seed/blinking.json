@@ -1,0 +1,29 @@
+{
+  "name": "Clignotement",
+  "steps": [
+    [
+      {
+        "type": "set-color"
+      }
+    ],
+    [
+      {
+        "type": "wait",
+        "data": 200
+      }
+    ],
+    [
+      {
+        "type": "set-color",
+        "resetColor": true
+      }
+    ],
+    [
+      {
+        "type": "wait",
+        "data": 200
+      }
+    ]
+  ],
+  "loop": true
+}

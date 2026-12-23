@@ -1,0 +1,42 @@
+name: CI
+
+# Runs on every PR. Nothing runs on push: the CD workflow trusts the checks of the PR that was merged
+# (enforce it with a required "CI / checks" status check in the main and dev branch protection rules).
+on:
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+# A new push to the PR cancels the run for the previous commit.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # node:sqlite (used by the DB adapter) needs Node 22.5+; 24 matches local dev.
+          node-version: 24
+          cache: npm
+      - name: Installation des dépendances
+        run: npm ci
+      # Cheapest checks first: the job stops at the first failure.
+      - name: Lint
+        run: npm run lint
+      - name: Tests des règles de lint
+        run: npm run test:lint-rules
+      # Typecheck here too: `npm run build` runs it, so a type error would otherwise only surface after the merge.
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Tests unitaires
+        run: npm test
+      # Shipped dependencies only: dev tooling advisories would keep the check red without reaching the users.
+      - name: Audit des dépendances
+        run: npm audit --omit=dev --audit-level=high

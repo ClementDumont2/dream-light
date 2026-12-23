@@ -1,0 +1,13 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
+  "include": [
+    "vitest.config.mts",
+    "test/**/*",
+    "src/main/**/*",
+    "src/shared/**/*"
+  ],
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "electron-vite/node"]
+  }
+}
