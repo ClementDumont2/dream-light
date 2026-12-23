@@ -14,6 +14,8 @@ The state of the work lives in the **task file**, not in a conversation.
 
 A typo or a one-line documentation fix needs no task file.
 
+For a complete example, read [001-keep-dmx-on-failed-switch](./tasks/001-keep-dmx-on-failed-switch.md).
+
 ## The cycle
 
 | Step                   | What to do                                                                           | Done when                                            |

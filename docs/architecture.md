@@ -75,14 +75,14 @@ These rules are checked by `test/architecture.test.ts`, so a wrong import fails 
 
 **`use-cases/`** hold what the user can do. One class per intention:
 
-| Class              | What it does                                                                           |
-| ------------------ | -------------------------------------------------------------------------------------- |
-| `ManageLights`     | List, create and edit lights. Refuses invalid or overlapping channel ranges.           |
-| `ControlLights`    | Color, pan, tilt, dimmer, go to a position. **The only place that writes DMX values.** |
-| `ManagePositions`  | List and create positions, choose the default one, save pan/tilt for a light           |
-| `ManageAnimations` | List, create, edit and delete animations                                               |
-| `AnimationPlayer`  | Play and stop animations, one per light. Writes through `ControlLights`.               |
-| `ConnectDmx`       | List serial ports, connect to the chosen one and remember it                           |
+| Class              | What it does                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `ManageLights`     | List, create and edit lights. Refuses invalid or overlapping channel ranges.                                              |
+| `ControlLights`    | Color, pan, tilt, dimmer, go to a position. **The only place that writes DMX values.**                                    |
+| `ManagePositions`  | List and create positions, choose the default one, save pan/tilt for a light                                              |
+| `ManageAnimations` | List, create, edit and delete animations                                                                                  |
+| `AnimationPlayer`  | Play and stop animations, one per light. Writes through `ControlLights`.                                                  |
+| `ConnectDmx`       | List serial ports, connect to the chosen one and remember it. Goes back to the previous one if the new one does not open. |
 
 **`states/`** are the modes of the app. Each screen forces one state, which decides which commands are accepted:
 

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import ConnectDmx from "../../src/main/application/use-cases/dmx/connect-dmx";
 import SqliteSettingRepository from "../../src/main/adapters/database/sqlite-setting.repository";
 import { FakeDmx, setup } from "../support";
@@ -58,11 +58,40 @@ describe("ConnectDmx", () => {
 
   it("un port qui ne s'ouvre pas n'est pas retenu", async () => {
     await restart().connect("COM3");
-    dmx.broken = "/dev/ttyUSB0";
+    dmx.broken = ["/dev/ttyUSB0"];
+
+    await expect(restart().connect("/dev/ttyUSB0")).rejects.toThrow("occupé");
+
+    expect((await restart().getSettings()).port).toBe("COM3");
+  });
+
+  it("un port qui ne s'ouvre pas ne coupe pas l'interface qui marchait", async () => {
+    await restart().connect("COM3");
+    dmx.broken = ["/dev/ttyUSB0"];
+
+    await expect(restart().connect("/dev/ttyUSB0")).rejects.toThrow("occupé");
+
+    expect(dmx.isRunning()).toBe(true);
+    expect(dmx.port).toBe("COM3");
+  });
+
+  it("un port qui ne s'ouvre pas ne rallume pas une interface arrêtée", async () => {
+    await restart().connect("COM3");
+    await dmx.stop();
+    dmx.broken = ["/dev/ttyUSB0"];
 
     await expect(restart().connect("/dev/ttyUSB0")).rejects.toThrow("occupé");
 
     expect(dmx.isRunning()).toBe(false);
-    expect((await restart().getSettings()).port).toBe("COM3");
+  });
+
+  it("si l'ancienne interface ne revient pas, l'erreur reste celle du port choisi", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await restart().connect("COM3");
+    dmx.broken = ["/dev/ttyUSB0", "COM3"];
+
+    await expect(restart().connect("/dev/ttyUSB0")).rejects.toThrow(
+      "port occupé : /dev/ttyUSB0",
+    );
   });
 });

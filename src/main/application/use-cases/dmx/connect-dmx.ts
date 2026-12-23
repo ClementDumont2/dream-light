@@ -32,8 +32,16 @@ export default class ConnectDmx {
     const ports = await this.dmx.listPorts();
     if (!ports.some((p) => p.path === port))
       throw new Error(`Interface introuvable : ${port}`);
+    const previous = this.dmx.isRunning() ? this.currentPort() : undefined;
     await this.dmx.stop();
-    await this.dmx.start(port);
+    try {
+      await this.dmx.start(port);
+    } catch (e) {
+      // A wrong choice in the settings must not black out a running show.
+      // If the previous port is gone too, the user still needs the error about the one they chose.
+      if (previous) await this.dmx.start(previous).catch(console.error);
+      throw e;
+    }
     // After start: a port that does not open must not replace the one that works on the next launch.
     this.settingRepository.save("dmx-port", port);
   }
