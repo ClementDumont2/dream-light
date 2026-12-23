@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, globSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 
-// Rules from docs/archi.md and docs/conventions.md. Each failure lists the offending "file → import".
+// Rules from docs/architecture.md and docs/conventions.md. Each failure lists the offending "file → import".
 
 const SRC = resolve(__dirname, "../src");
 
