@@ -1,7 +1,7 @@
-name: CI
+name: Checks
 
-# Runs on every PR. Nothing runs on push: the CD workflow trusts the checks of the PR that was merged
-# (enforce it with a required "CI / checks" status check in the main and dev branch protection rules).
+# Runs on every PR. Nothing runs on push: the Release workflow trusts the checks of the PR that was merged
+# (enforce it with a required "checks" status check in the main and dev branch protection rules).
 on:
   pull_request:
     branches: [dev, main]

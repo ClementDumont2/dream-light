@@ -1,6 +1,6 @@
-name: CD
+name: Release
 
-# Tests are not run again here: main only receives code through a PR that passed CI.
+# Tests are not run again here: main only receives code through a PR that passed Checks.
 on:
   push:
     branches: [main]
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cd
+  group: release
   cancel-in-progress: false
 
 jobs:

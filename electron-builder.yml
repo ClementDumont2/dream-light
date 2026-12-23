@@ -30,5 +30,5 @@ linux:
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
-# The CD workflow creates the release, once the three OS are built.
+# The Release workflow creates the release, once the three OS are built.
 publish: null
