@@ -35,14 +35,14 @@ export class FakeDmx implements Dmx {
   /** The connected port, and the ones "plugged in": a listed port in `broken` does not open. */
   port: string | undefined;
   plugged = ["/dev/ttyUSB0", "COM3"];
-  broken: string | undefined;
+  broken: string[] = [];
 
   async listPorts(): Promise<DmxPort[]> {
     return this.plugged.map((path) => ({ path, label: path }));
   }
 
   async start(port: string): Promise<void> {
-    if (port === this.broken) throw new Error("port occupé");
+    if (this.broken.includes(port)) throw new Error(`port occupé : ${port}`);
     this.port = port;
     this.running = true;
   }
