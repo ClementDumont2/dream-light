@@ -1,0 +1,62 @@
+{
+  "name": "dreamlight",
+  "version": "1.0.0",
+  "description": "Create DMX light animations with a Scratch-like editor",
+  "main": "./out/main/index.js",
+  "author": "Clément Dumont <52424189+ClementDumont2@users.noreply.github.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/ClementDumont2/dream-light",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ClementDumont2/dream-light.git"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --cache .",
+    "test:lint-rules": "node --test eslint-rules/conventions.test.mjs",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "vue-tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web && npm run typecheck:test",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "postinstall": "install-electron && electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir",
+    "build:linux": "npm run build && electron-builder --linux",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "typecheck:test": "tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:mutation": "stryker run"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "dotenv": "^18.0.10",
+    "serialport": "^12.0.0",
+    "vue-router": "^5.7.5"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config-prettier": "3.0.1",
+    "@electron-toolkit/eslint-config-ts": "^4.0.0",
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^24.19.2",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "electron": "^44.7.2",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^6.0.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "fast-check": "^4.11.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.4.3"
+  }
+}

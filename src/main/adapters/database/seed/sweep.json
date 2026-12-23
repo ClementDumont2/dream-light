@@ -1,0 +1,13 @@
+{
+  "name": "Balayage",
+  "steps": [
+    [{ "type": "set-color", "resetColor": false }],
+    [{ "type": "set-tilt", "data": 110 }],
+    [{ "type": "set-pan", "data": 60 }],
+    [{ "type": "wait", "data": 1200 }],
+    [{ "type": "set-tilt", "data": 140 }],
+    [{ "type": "set-pan", "data": 195 }],
+    [{ "type": "wait", "data": 1200 }]
+  ],
+  "loop": true
+}
